@@ -7,6 +7,7 @@ from PIL import Image, ImageSequence
 def preview(path, output):
     image = Image.open(path)
 
+    canvas = (0, 0, *image.size)
     width = min(image.width, 640)
     height = round(image.height * width / image.width)
     width += width % 2
@@ -26,6 +27,10 @@ def preview(path, output):
     ], stdin=subprocess.PIPE) as encoder:
         elapsed = written = 0
         for frame in ImageSequence.Iterator(image):
+            # Pillow expands the canvas for GIF frames outside the logical screen.
+            # Clip before resizing so the visible scene doesn't shrink mid-loop.
+            if frame.size != canvas[2:]:
+                frame = frame.crop(canvas)
             pixels = frame.convert('RGB').resize(size, Image.Resampling.LANCZOS).tobytes()
             elapsed += frame.info.get('duration') or 100
             count = max(1, round(elapsed / tick) - written)
