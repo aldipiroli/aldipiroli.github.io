@@ -44,6 +44,16 @@
     --border-width-thick: 2px;
 }
 
+:root.dark {
+    color-scheme: dark;
+    --bg: #191918;
+    --text: #e6e5df;
+    --text-muted: #aaa9a2;
+    --link: #83b9ef;
+    --link-hover: #c3a6f5;
+    --border: #454541;
+}
+
 body {
     font-family: Arial, Helvetica, sans-serif;
     line-height: var(--line-height);
@@ -81,6 +91,34 @@ main {
     transition: color 0.2s ease;
 }
 
+.theme-toggle {
+    font-size: inherit;
+    display: inline-grid;
+    place-items: center;
+    vertical-align: middle;
+    width: 28px;
+    height: 28px;
+    margin: -4px -6px -4px var(--spacing-xs);
+    border: 0;
+    background: transparent;
+    color: var(--link);
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+/* Align the crescent with the text baseline. */
+:root:not(.dark) .theme-toggle svg {
+    width: 1.5ex;
+    height: 1.5ex;
+    transform: translateY(-0.25ex);
+}
+
+:root:not(.dark) .theme-toggle .sun,
+.dark .theme-toggle .moon {
+    display: none;
+}
+
+.theme-toggle:hover,
 .top-nav a:hover {
     color: var(--link-hover);
 }
