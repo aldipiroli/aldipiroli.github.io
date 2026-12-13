@@ -36,7 +36,6 @@
     /* Dimensions & Layout */
     --content-width: 700px;
     --sidebar-width: 250px;
-    --date-col-width: 120px;
 
     /* Borders & Radius */
     --block-radius: 6px;
@@ -460,18 +459,6 @@ tr:last-child td {
     border: 5px solid var(--white);
 }
 
-.date {
-    flex-shrink: 0;
-    width: 120px;
-    text-align: right;
-    color: var(--text-muted);
-    font-size: var(--font-small);
-}
-
-.date-break {
-    display: block;
-}
-
 .publication-content {
     flex: 1;
 }
@@ -525,6 +512,25 @@ tr:last-child td {
 
 
 /* CV Specific Styles */
+.cv-list .date {
+    display: inline-block;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 769px) {
+    .cv-list .publication-content {
+        position: relative;
+        padding-right: 12rem;
+    }
+
+    .cv-list .date {
+        position: absolute;
+        right: 0;
+        top: 0.2rem;
+    }
+}
+
 .cv-list {
     gap: 0.5rem;
 }
@@ -627,32 +633,13 @@ tr:last-child td {
         margin-bottom: 0;
     }
 
-    .publication-item .date {
-        order: 2;
-        margin-top: 0;
-        margin-bottom: 0;
-    }
-
     .publication-image {
         width: 100%;
         order: 3;
     }
 
-    .date {
-        width: 100%;
-        text-align: left;
-        margin-bottom: 0;
-        margin-top: 0;
-        color: var(--text-muted);
-        font-size: var(--font-small);
-    }
-
-    .date-break {
-        display: inline;
-    }
-
-    .date-break::after {
-        content: " - ";
+    .cv-list .date {
+        display: block;
     }
 
     /* Footer Mobile */
