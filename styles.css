@@ -301,7 +301,8 @@ tr:last-child td {
     padding: 0;
 }
 
-.blog-image img {
+.blog-image img,
+.blog-image video {
     max-width: 100%;
     height: auto;
     border-radius: 4px;
@@ -451,7 +452,8 @@ tr:last-child td {
     width: 250px;
 }
 
-.publication-image img {
+.publication-image img,
+.publication-image video {
     width: 100%;
     height: auto;
     display: block;
