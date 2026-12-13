@@ -508,6 +508,14 @@ tr:last-child td {
     font-variant-numeric: tabular-nums;
 }
 
+/* Keep automatically detected dates looking and behaving like plain text. */
+.cv-list .date a,
+.cv-list .date [x-apple-data-detectors] {
+    color: inherit !important;
+    text-decoration: none !important;
+    pointer-events: none !important;
+}
+
 @media (min-width: 769px) {
     .cv-list .publication-content {
         position: relative;

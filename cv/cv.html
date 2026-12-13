@@ -3,10 +3,11 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta name="format-detection" content="date=no, telephone=no">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Aldi Piroli - CV</title>
     <script src="../header.js?v=2"></script>
-    <link rel="stylesheet" href="../styles.css?v=2">
+    <link rel="stylesheet" href="../styles.css?v=3">
 </head>
 
 <body>
@@ -52,6 +53,12 @@
             <div class="footer-links" id="footer-links"></div>
         </div>
     </footer>
+    <script>
+        // Block keyboard activation too if a browser turns a date into a link.
+        document.querySelectorAll('.cv-list .date').forEach(date => {
+            date.addEventListener('click', event => event.preventDefault(), true);
+        });
+    </script>
     <script src="../footer.js"></script>
 </body>
 
